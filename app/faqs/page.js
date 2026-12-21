@@ -1,0 +1,91 @@
+import * as S from "@/components/sections";
+import * as C from "@/lib/content";
+
+export const metadata = {
+  title: "FAQs: Car Transport Questions Answered",
+  description: "Straight answers about car transport in India: cost, timing, insurance, documents, packing and what happens if something goes wrong.",
+};
+
+export default function Faqs() {
+  return (
+    <>
+      {/* 1 */}
+      <S.PageHero
+        crumbs={[[null, "FAQs"]]}
+        kicker="FAQs"
+        title="Questions,"
+        hl="answered straight"
+        lead="These are the questions people ask us most, grouped so you can find yours quickly. Still stuck? Ask it with your quote."
+        form={{ source: "faqs" }}
+      />
+      {/* 2 */}
+      <S.FAQ kicker="The basics" title="Getting" hl="started" tint={false} items={C.BASE_FAQ} />
+      {/* 3 */}
+      <S.FAQ
+        kicker="Money"
+        title="Pricing &"
+        hl="payment"
+        items={[
+          ["Is GST included in the quote?", "Yes. The quote is the total, including GST and insurance."],
+          ["When do I pay?", "A small booking amount confirms your slot, and the rest is paid at delivery after inspection."],
+          ["Can I get a GST invoice for my company?", "Yes. Give us the company name and GSTIN when you book."],
+          ["What if I cancel?", "Cancel more than 48 hours before pickup and your booking amount is refunded. Inside 48 hours, a small fee may apply."],
+        ]}
+      />
+      {/* 4 */}
+      <S.FAQ
+        kicker="Cars"
+        title="Car"
+        hl="transport"
+        tint={false}
+        items={[
+          ["Can I ship a car with a loan on it?", "Yes. Moving it between cities doesn’t affect the loan. Some lenders like to be told. Check with yours."],
+          ["What about modified or lowered cars?", "Tell us the ground clearance. Lowered cars go on an enclosed carrier with ramp extensions."],
+          ["Can you move a car that doesn’t run?", "Yes, as long as it rolls and steers. We’ll send a winch-equipped flatbed for pickup."],
+          ["Do you move vintage cars?", "Yes, on enclosed carriers with a higher declared value. Ask for a vintage handling note with your quote."],
+        ]}
+      />
+      {/* 6 */}
+      <S.FAQ
+        kicker="Safety"
+        title="Insurance &"
+        hl="damage"
+        tint={false}
+        items={[
+          ["What does transit insurance cover?", "Damage to the vehicle during transit, up to its declared value, subject to the policy terms on your certificate."],
+          ["What if I find damage on delivery?", "Note it on the delivery report before signing. Your coordinator raises the claim the same day, using both inspection reports."],
+          ["Does my own vehicle insurance cover transport?", "Usually not when the vehicle is cargo on a truck. That’s why goods-in-transit cover is separate."],
+          ["How long do claims take?", "Minor issues are often settled within days. Insurer-led claims depend on the insurer, but we handle the paperwork with you."],
+        ]}
+      />
+      {/* 7 */}
+      <S.FAQ
+        kicker="Paperwork"
+        title="Documents &"
+        hl="rules"
+        items={[
+          ["Do I need the original RC?", "No. A clear photocopy is enough for transport. Keep the original with you."],
+          ["What about re-registration in the new state?", "If you stay more than 12 months, generally yes. Your RTO handles that, and our documents help with proof of transport."],
+          ["Is an NOC needed for transport?", "Not to transport the vehicle. An NOC is part of re-registration later, and that goes through the RTO."],
+          ["Can I send a vehicle registered in someone else’s name?", "Yes, with an authorisation letter from the owner and their ID copy."],
+        ]}
+      />
+      {/* 8 */}
+      <S.Tiles kicker="Checklist" title="Documents to" hl="keep ready" items={C.DOCS_NEEDED} />
+      {/* 9 */}
+      <S.Myths items={C.MYTHS} />
+      {/* 10 */}
+      <S.PullNote text="If an answer sounds too good to be true, ask a second question. We’d rather you did that with us too." />
+      {/* 11 */}
+      <S.ProcessRoute kicker="Recap" title="How it all" hl="fits together" steps={C.PROCESS} />
+      {/* 12 */}
+      <S.Seasons items={C.SEASONS} />
+      {/* 13 */}
+      <S.CityGrid />
+      {/* 14 */}
+      <S.WhyQuote title="Ask your question" hl="with a quote" lead="Get a free quote and ask anything on the call." points={C.WHY_POINTS} cta={false} form={{ source: "faqs-why" }} />
+      {/* 15 */}
+      <S.CtaQuote />
+    </>
+  );
+}

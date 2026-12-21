@@ -1,0 +1,142 @@
+"use client";
+import { useId, useState } from "react";
+import Icon from "./Icon";
+import { VEHICLE_OPTIONS, SITE } from "@/lib/site";
+import { CITIES } from "@/lib/cities";
+import { collectClientInfo } from "@/lib/tracker";
+
+const CITY_NAMES = Array.from(new Set(CITIES.map((c) => c.short).concat(CITIES.flatMap((c) => c.routes.map((r) => r[0]))))).sort();
+
+/**
+ * The free-quote form. It appears on every page.
+ * variant: "card" (default, full form) | "band" (wide, one row) | "plain"
+ */
+export default function QuoteForm({
+  variant = "card",
+  title = "Get a Free Quote",
+  sub = "Tell us about your car and we’ll send you the best price.",
+  defaultFrom = "",
+  defaultTo = "",
+  defaultVehicle = "",
+  source = "website",
+}) {
+  const uid = useId();
+  const [state, setState] = useState("idle"); // idle | sending | done
+  const [err, setErr] = useState("");
+  const [ref, setRef] = useState("");
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    if (!/^[6-9]\d{9}$/.test(String(data.mobile).replace(/\D/g, "").slice(-10))) {
+      setErr("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      setErr("Please check your email address.");
+      return;
+    }
+    if (data.from && data.to && data.from.trim().toLowerCase() === data.to.trim().toLowerCase()) {
+      setErr("The pickup and drop cities are the same. Please check.");
+      return;
+    }
+    setErr("");
+    setState("sending");
+    try {
+      const client = await collectClientInfo();
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, source, client }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Something went wrong");
+      setRef(json.ref);
+      setState("done");
+    } catch (e2) {
+      setErr(e2 instanceof TypeError ? `Couldn’t connect. Please try again, or call us on ${SITE.phone}.` : e2.message);
+      setState("idle");
+    }
+  }
+
+  if (state === "done") {
+    return (
+      <div className={`qf qf--${variant} qf--done`}>
+        <Icon name="checkfill" size={56} className="qf-done-ico" />
+        <h3>Thanks, we’ve got your request.</h3>
+        <p>
+          Your reference number is <b>{ref}</b>. Someone from our team will call you on the number you gave us with a fixed
+          price, a pickup slot and an expected delivery date.
+        </p>
+        <button className="btn btn--ghost" onClick={() => setState("idle")}>Get another quote</button>
+      </div>
+    );
+  }
+
+  return (
+    <form className={`qf qf--${variant}`} onSubmit={onSubmit} noValidate>
+      {variant !== "band" && (
+        <div className="qf-head">
+          <div className="qf-title">
+            <span className="qf-title__ico"><Icon name="car" size={26} /></span>
+            <h3>{title}</h3>
+          </div>
+          {sub && <p className="qf-sub">{sub}</p>}
+        </div>
+      )}
+      <div className="qf-grid">
+        <label className="qf-field">
+          <span>Car type</span>
+          <select name="vehicle" defaultValue={defaultVehicle} required>
+            <option value="" disabled>Select car type</option>
+            {VEHICLE_OPTIONS.map((v) => <option key={v}>{v}</option>)}
+          </select>
+        </label>
+        <label className="qf-field">
+          <span>From city</span>
+          <input name="from" list={`${uid}-c`} placeholder="Pickup city" defaultValue={defaultFrom} required autoComplete="off" />
+        </label>
+        <label className="qf-field">
+          <span>To city</span>
+          <input name="to" list={`${uid}-c`} placeholder="Drop city" defaultValue={defaultTo} required autoComplete="off" />
+        </label>
+        <label className="qf-field">
+          <span>Mobile</span>
+          <div className="qf-phone"><em>+91</em><input name="mobile" inputMode="numeric" maxLength={11} placeholder="10-digit number" required autoComplete="tel-national" /></div>
+        </label>
+        {variant === "card" && (
+          <>
+            <label className="qf-field">
+              <span>Your name</span>
+              <input name="name" placeholder="Optional" autoComplete="name" />
+            </label>
+            <label className="qf-field">
+              <span>Email</span>
+              <input name="email" type="email" placeholder="Optional" autoComplete="email" />
+            </label>
+            <label className="qf-field">
+              <span>Car model</span>
+              <input name="model" placeholder="e.g. Hyundai Creta (optional)" />
+            </label>
+            <label className="qf-field">
+              <span>Moving date</span>
+              <input name="date" type="date" />
+            </label>
+          </>
+        )}
+        {/* spam trap: real people never see or fill this */}
+        <label className="qf-hp" aria-hidden="true">
+          Company <input name="company" tabIndex={-1} autoComplete="off" />
+        </label>
+        <datalist id={`${uid}-c`}>{CITY_NAMES.map((c) => <option key={c} value={c} />)}</datalist>
+        <button className="btn btn--primary qf-submit" disabled={state === "sending"}>
+          {state === "sending" ? "Sending…" : "Get Free Quote"} <Icon name="arrow" size={18} />
+        </button>
+      </div>
+      {err && <p className="qf-err" role="alert">{err}</p>}
+      <p className="qf-fine">
+        <Icon name="lock" size={14} /> No spam. With your request we receive your device type, approximate location and the pages you viewed here, to help with your quote.
+      </p>
+    </form>
+  );
+}
