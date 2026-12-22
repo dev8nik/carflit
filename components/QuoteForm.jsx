@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Icon from "./Icon";
 import { VEHICLE_OPTIONS } from "@/lib/site";
 import { CITIES } from "@/lib/cities";
@@ -24,6 +24,18 @@ export default function QuoteForm({
   const [state, setState] = useState("idle"); // idle | sending | done
   const [err, setErr] = useState("");
   const [ref, setRef] = useState("");
+  const tok = useRef({ value: "", at: 0 }); // invisible bot-protection token
+
+  async function getToken() {
+    try {
+      const r = await fetch("/api/quote/token", { cache: "no-store" });
+      const j = await r.json();
+      tok.current = { value: j.token, at: Date.now() };
+    } catch {
+      /* retried on submit */
+    }
+  }
+  useEffect(() => { getToken(); }, []);
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -43,11 +55,14 @@ export default function QuoteForm({
     setErr("");
     setState("sending");
     try {
+      if (!tok.current.value || Date.now() - tok.current.at > 6 * 3600 * 1000) await getToken();
+      const wait = 3200 - (Date.now() - tok.current.at);
+      if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       const client = await collectClientInfo();
       const res = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, source, client }),
+        body: JSON.stringify({ ...data, source, client, ft: tok.current.value }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Something went wrong");

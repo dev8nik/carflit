@@ -3,6 +3,7 @@ import { SITE } from "@/lib/site";
 import { getIp, getGeo, parseDevice } from "@/lib/visitor";
 import { buildQuoteEmail } from "@/lib/quote-email";
 import { sendMail, verifyMail } from "@/lib/mailer";
+import { screen } from "@/lib/antispam";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,13 +21,6 @@ export async function POST(req) {
 
   const ref = "CF-" + Date.now().toString(36).toUpperCase().slice(-6);
 
-  // Spam trap: a hidden field that only bots fill. (It used to be called "company", which Chrome's
-  // autofill could fill in for real customers, silently dropping their request.)
-  if (body.hp_extra_info) {
-    console.warn("[quote] spam trap filled, request dropped", ref);
-    return NextResponse.json({ ok: true, ref });
-  }
-
   const form = {
     vehicle: clip(body.vehicle, 60),
     from: clip(body.from, 80),
@@ -41,6 +35,14 @@ export async function POST(req) {
   if (!/^[6-9]\d{9}$/.test(form.mobile)) return NextResponse.json({ error: "Please enter a valid mobile number." }, { status: 422 });
   if (!form.vehicle || !form.from || !form.to) return NextResponse.json({ error: "Please fill in the car type and both cities." }, { status: 422 });
   if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) form.email = "";
+
+  // Invisible spam & bot protection (see lib/antispam.js). Bots get a fake "success" so they don't retry.
+  const verdict = screen({ body, form, headers: req.headers, ip: getIp(req.headers) });
+  if (verdict.action === "drop") {
+    console.warn("[quote] blocked as spam:", verdict.reason, ref);
+    return NextResponse.json({ ok: true, ref });
+  }
+  if (verdict.action === "reject") return NextResponse.json({ error: verdict.message }, { status: verdict.status });
 
   // What the browser told us (journey, screen …). Treated as untrusted display text.
   const c = body.client && typeof body.client === "object" ? body.client : {};
@@ -80,7 +82,7 @@ export async function POST(req) {
 
   const mail = buildQuoteEmail({ ref, form, client, device, geo, ip, origin, ua });
   try {
-    const info = await sendMail({ subject: mail.subject, text: mail.text, replyTo: form.email, fromName: `${SITE.name} Website` });
+    const info = await sendMail({ subject: mail.subject, text: mail.text, replyTo: form.email, fromName: SITE.name });
     console.log("[quote] email sent", ref, info.messageId);
   } catch (err) {
     console.error("[quote] EMAIL FAILED", ref, err?.message || err);
@@ -100,7 +102,7 @@ export async function GET(req) {
   const result = await verifyMail();
   if (new URL(req.url).searchParams.get("send") === "1" && result.ok) {
     try {
-      await sendMail({ subject: `${SITE.name}: test email`, text: "This is a test from your website. If you can read this, quote emails will arrive.", fromName: `${SITE.name} Website` });
+      await sendMail({ subject: `${SITE.name}: test email`, text: "This is a test from your website. If you can read this, quote emails will arrive.", fromName: SITE.name });
       result.testEmail = "sent";
     } catch (e) {
       result.ok = false;

@@ -18,16 +18,18 @@ export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [dropShut, setDropShut] = useState(false); // hides the desktop dropdown right after a click
+  // Which desktop dropdown is open (by its href). Controlled entirely by state, so it always
+  // closes after a click, on page change, when the mouse leaves, or with Escape.
+  const [drop, setDrop] = useState(null);
 
   useEffect(() => {
     setOpen(false);
-    // the clicked link keeps focus after navigation, which kept the dropdown open: drop that focus
+    setDrop(null);
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) document.activeElement.blur();
   }, [path]);
   const closeDrop = (e) => {
     e.currentTarget.blur();
-    setDropShut(true);
+    setDrop(null);
   };
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 8);
@@ -45,8 +47,16 @@ export default function Header() {
         <nav className={`nav ${open ? "nav--open" : ""}`} aria-label="Main">
           {NAV.map((item) =>
             item.children ? (
-              <div key={item.href} className={`nav__drop ${dropShut ? "nav__drop--shut" : ""}`} onMouseLeave={() => setDropShut(false)} onMouseEnter={() => setDropShut(false)}>
-                <Link href={item.href} onClick={closeDrop} className={`nav__a ${item.children.some((c) => isActive(c.href)) ? "is-active" : ""}`}>
+              <div
+                key={item.href}
+                className={`nav__drop ${drop === item.href ? "is-open" : ""}`}
+                onMouseEnter={() => setDrop(item.href)}
+                onMouseLeave={() => setDrop(null)}
+                onFocus={() => setDrop(item.href)}
+                onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDrop(null); }}
+                onKeyDown={(e) => { if (e.key === "Escape") { setDrop(null); e.target.blur?.(); } }}
+              >
+                <Link href={item.href} onClick={closeDrop} aria-haspopup="true" aria-expanded={drop === item.href} className={`nav__a ${item.children.some((c) => isActive(c.href)) ? "is-active" : ""}`}>
                   {item.label} <Icon name="chevron" size={14} />
                 </Link>
                 <div className="nav__menu">

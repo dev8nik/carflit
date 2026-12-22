@@ -83,7 +83,7 @@ Home
 - Guide & long-form copy: `lib/guide.js`. FAQs: `lib/content.js`, `lib/guide.js`, page files.
 - Every page has a unique title, description, canonical URL, Open Graph image (`public/brand/carflit-og.png`),
   breadcrumb + Organization + WebSite schema; FAQ, Service, HowTo schema where relevant.
-- `sitemap.xml` (all 237 URLs) and `robots.txt` are generated automatically.
+- `/sitemap.xml` is an index of two sitemaps: `/sitemap-pages.xml` (all web pages) and `/sitemap-posts.xml` (blog posts). Both update automatically. Submit `/sitemap.xml` in Search Console.
 
 ### After deploying
 1. Add your domain in **Google Search Console**, verify with `GOOGLE_SITE_VERIFICATION`, submit `/sitemap.xml`.
@@ -105,3 +105,10 @@ Posts are Markdown files in `content/blog/`. To publish a new one:
 - Hand-written road guides for the busiest corridors are in `lib/corridors.js`. Add more corridors there.
 - Rate card: `RATE_CARD`, `PRICE_BANDS` and `CALC` in `lib/site.js`.
 - Odisha hub page: `/car-transport-odisha`.
+
+## Spam & bot protection (no captcha, no OTP)
+`lib/antispam.js` checks every quote request invisibly:
+honeypot field · signed form token (must be fetched by the page and be at least 3 s old) · same-site origin check ·
+bot user-agent block (curl, python, scrapers, headless browsers) · links/HTML/foreign-script spam in fields ·
+fake mobile numbers · rate limits per IP and per mobile · duplicate submissions within 10 minutes.
+Blocked bots receive a normal "success" reply so they don't retry; your host's logs show `[quote] blocked as spam: <reason>`.

@@ -69,8 +69,7 @@ button { font: inherit; cursor: pointer; }
 .nav__menu { position: absolute; top: 100%; left: 0; min-width: 210px; padding: 8px; background: #fff; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--line); display: none; }
 .nav__menu a { display: block; padding: 9px 12px; border-radius: 8px; font-weight: 600; font-size: 15px; }
 .nav__menu a:hover { background: var(--green-50); color: var(--green-d); }
-.nav__drop:hover .nav__menu, .nav__drop:focus-within .nav__menu { display: block; }
-@media (min-width: 1081px) { .nav__drop--shut .nav__menu { display: none !important; } }
+.nav__drop.is-open .nav__menu { display: block; }
 .nav__mobile-cta, .nav__mobile-call, .hdr__burger { display: none; }
 .hdr__call { display: flex; align-items: center; gap: 10px; color: var(--green); flex: none; }
 .hdr__call span { display: grid; line-height: 1.15; }
