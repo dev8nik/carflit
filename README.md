@@ -90,3 +90,18 @@ Home
 2. Add `NEXT_PUBLIC_GA_ID` for Google Analytics. Quote submissions send a `generate_lead` event; mark it as a key event.
 3. In your host, redirect the non-www domain to `https://www.` (or the other way round) and HTTP → HTTPS.
 4. Test a few pages in Google's Rich Results Test and PageSpeed Insights.
+
+## Blog
+Posts are Markdown files in `content/blog/`. To publish a new one:
+1. Copy an existing `.md` file and rename it, e.g. `content/blog/how-to-pack-your-car.md`. The file name becomes the URL: `/blog/how-to-pack-your-car`.
+2. Edit the front matter at the top (`title`, `description`, `date`, `author`, `category`, `tags`, `cover`, `coverAlt`, `related` route slugs).
+3. Write the article below it in Markdown. `##` headings appear in the "In this article" box automatically; tables are supported.
+4. Put the cover image (1200×630) in `public/blog/` and point `cover` to it.
+5. Redeploy. The post is added to `/blog`, the home page, and `sitemap.xml` automatically.
+
+## Cities & routes
+- Cities live in `lib/cities.js`. The newer cities have `tier: "regional"`: they get route pages to the main hubs and to each other,
+  not to every city (rule in `lib/routes.js`). Pairs under 60 km (e.g. Bhubaneswar–Cuttack) get no route page.
+- Hand-written road guides for the busiest corridors are in `lib/corridors.js`. Add more corridors there.
+- Rate card: `RATE_CARD`, `PRICE_BANDS` and `CALC` in `lib/site.js`.
+- Odisha hub page: `/car-transport-odisha`.

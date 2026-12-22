@@ -22,7 +22,7 @@ export default function Services() {
         title="Every way to move"
         hl="your car"
         lead="Pick the carrier that suits your vehicle, your route and how soon you need it there. Our quote compares the options for you."
-        bullets={["Open, enclosed & single-vehicle carriers", "Doorstep pickup in 15 cities", "Insurance & GST included"]}
+        bullets={["Open, enclosed & single-vehicle carriers", "Doorstep pickup in 21 cities", "Insurance & GST included"]}
         form={{ source: "services" }}
       />
       {/* 2 */}
@@ -62,7 +62,7 @@ export default function Services() {
       {/* 11 */}
       <S.IndiaRoutes tint title="Where our services" hl="run" hubs={I.NATIONAL_HUBS} />
       <S.LinkGrid kicker="Popular routes" title="Where our services" hl="run most" items={POPULAR.map((r) => ({ href: `/car-transport/${r.slug}`, title: `${r.from.short} to ${r.to.short}`, meta: `~${r.km.toLocaleString("en-IN")} km · ${r.days.text} days`, sub: `from ${inr(r.price.lo)}` }))} cols={4} />
-      <p className="ig-note" style={{ marginTop: -40, marginBottom: 40 }}><a href="/car-transport-routes" className="hl">See all 210 car transport routes →</a></p>
+      <p className="ig-note" style={{ marginTop: -40, marginBottom: 40 }}><a href="/car-transport-routes" className="hl">See all car transport routes →</a></p>
       {/* 12 */}
       <S.Seasons items={C.SEASONS} />
       {/* 13 */}

@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Car Transport in 15 Indian Cities | Doorstep Pickup",
-  description: "Doorstep car pickup and delivery in 15 Indian cities, from Delhi, Mumbai, Pune and Bengaluru to Kochi and Guwahati, plus every route between them.",
+  description: "Doorstep car pickup and delivery in 21 Indian cities, from Delhi, Mumbai, Pune and Bengaluru to Kochi and Guwahati, plus every route between them.",
   path: "/cities",
 });
 
@@ -19,7 +19,7 @@ export default function Cities() {
       <S.PageHero
         crumbs={[[null, "Cities"]]}
         kicker="Coverage"
-        title="15 cities,"
+        title="21 cities,"
         hl="and the roads between them"
         lead="Doorstep pickup and delivery in these cities, plus towns along the main highway routes that connect them."
         bullets={["Doorstep pickup included", "Intercity routes in every direction", "Local crews who know the lanes"]}
@@ -80,8 +80,8 @@ export default function Cities() {
         title="Coverage"
         hl="questions"
         items={[
-          ["Do you pick up from towns outside these 15 cities?", "Often, yes. If it’s on or near a route we run, a feeder trip brings the vehicle to the nearest hub. Ask with your quote."],
-          ["Is doorstep pickup really included everywhere?", "Inside the city limits of all 15 cities, yes. Outside them, the feeder trip is shown separately in your quote."],
+          ["Do you pick up from towns outside these 21 cities?", "Often, yes. If it’s on or near a route we run, a feeder trip brings the vehicle to the nearest hub. Ask with your quote."],
+          ["Is doorstep pickup really included everywhere?", "Inside the city limits of all 21 cities, yes. Outside them, the feeder trip is shown separately in your quote."],
           ["Do you deliver to hill stations?", "Yes, including Shimla, Manali, Shillong and Darjeeling, subject to road conditions."],
           ...C.BASE_FAQ.slice(1, 2),
         ]}

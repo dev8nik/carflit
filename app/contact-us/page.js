@@ -3,6 +3,7 @@ import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
 import * as I from "@/lib/infographics";
 import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Contact CarFlit: Get a Free Car Transport Quote",
@@ -26,6 +27,7 @@ export default function Contact() {
         note="Tip: add your moving date. It helps us give you a firmer price."
       />
       {/* 2 */}
+      <S.Office site={SITE} />
       <S.FlowDiagram tint kicker="After you hit send" title="What happens" hl="next" steps={I.AFTER_SUBMIT} />
       <S.Timeline
         kicker="After you submit"

@@ -148,7 +148,7 @@ export function DoDont({ kicker = "Before pickup", title = "Do’s and", hl = "d
 }
 
 /* 7 ─ India map with routes from a hub */
-const LABEL_LEFT = new Set(["Mumbai", "Goa", "Ahmedabad", "Bengaluru", "Kochi", "Thiruvananthapuram", "Coimbatore"]);
+const LABEL_LEFT = new Set(["Bhubaneswar", "Durgapur", "Angul", "Cuttack", "Mumbai", "Goa", "Ahmedabad", "Bengaluru", "Kochi", "Thiruvananthapuram", "Coimbatore"]);
 const project = ([lat, lon]) => [((lon - 68.1) / (97.4 - 68.1)) * 612, ((37.1 - lat) / (37.1 - 6.75)) * 696];
 export function IndiaRoutes({ kicker = "Network", title = "Routes across", hl = "India", lead, hubs, side, tint }) {
   // hubs: [{ from: "Delhi", to: ["Mumbai", ...] }]

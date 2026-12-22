@@ -162,3 +162,56 @@ export function SearchTerms({ title = "People also search for", terms }) {
     </section>
   );
 }
+
+/** Head office card with a Google Maps embed. */
+export function Office({ site, tint, title = "Visit our", hl = "head office" }) {
+  const a = site.address;
+  const full = `${a.line1}, ${a.locality}, ${a.city} – ${a.postalCode}, ${a.region}`;
+  const q = encodeURIComponent(`${a.line1}, ${a.locality}, ${a.city} ${a.postalCode}`);
+  return (
+    <section className={`sec ${tint ? "sec--tint" : ""}`} id="office">
+      <div className="wrap office">
+        <div>
+          <Head kicker="Head office" title={title} hl={hl} center={false} />
+          <address className="office__addr">
+            <Icon name="pin" size={22} />
+            <span><b>{site.name}</b><br />{a.line1},<br />{a.locality}, {a.city} – {a.postalCode}<br />{a.region}, India</span>
+          </address>
+          <p className="office__note">Our Pune head office coordinates bookings across India, with operations teams in every city we serve, including a strong network across Odisha.</p>
+          <a className="btn btn--ghost btn--sm" href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener noreferrer">Open in Google Maps <Icon name="arrow" size={16} /></a>
+        </div>
+        <div className="office__map">
+          <iframe title={`Map: ${full}`} src={`https://maps.google.com/maps?q=${q}&z=15&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Full rate card: distance bands × car types. */
+export function RateCard({ card, kicker = "Rate card", title = "CarFlit car transport", hl = "rate card", lead, tint }) {
+  return (
+    <section className={`sec ${tint ? "sec--tint" : ""}`} id="rate-card">
+      <div className="wrap">
+        <Head kicker={kicker} title={title} hl={hl} lead={lead} />
+        <div className="tbl-scroll">
+          <table className="tbl rates ratecard">
+            <thead>
+              <tr><th scope="col">Distance</th>{card.cols.map((c, i) => <th scope="col" key={c} className={i === 1 ? "us" : ""}>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {card.rows.map((r) => (
+                <tr key={r.band}><th scope="row">{r.band}</th>{r.prices.map((p, i) => <td key={i} className={i === 1 ? "us" : ""}>{p}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="ratecard__notes">
+          <li>All prices are door to door and include transit insurance and GST.</li>
+          {card.notes.map((n) => <li key={n}>{n}</li>)}
+          <li>Your exact price is fixed in your quote before you book.</li>
+        </ul>
+      </div>
+    </section>
+  );
+}

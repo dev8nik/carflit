@@ -2,6 +2,7 @@ import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import * as I from "@/lib/infographics";
 import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "About CarFlit: Car-Only Transport Company in India",
@@ -104,7 +105,8 @@ export default function About() {
       {/* 12 */}
       <S.ProcessRoute kicker="The short version" title="How a move" hl="works" steps={C.PROCESS} />
       {/* 13 */}
-      <S.IndiaRoutes tint title="Where we" hl="operate" lead="Doorstep pickup in 15 cities, with regular routes connecting north, south, east and west." hubs={I.NATIONAL_HUBS} />
+      <S.IndiaRoutes tint title="Where we" hl="operate" lead="Doorstep pickup in 21 cities, with regular routes connecting north, south, east and west." hubs={I.NATIONAL_HUBS} />
+      <S.Office site={SITE} tint title="Where we’re" hl="based" />
       <S.CityGrid />
       {/* 14 */}
       <S.Glossary items={I.GLOSSARY} />

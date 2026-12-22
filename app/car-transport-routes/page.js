@@ -6,7 +6,7 @@ import * as I from "@/lib/infographics";
 
 export const metadata = pageMeta({
   title: `All Car Transport Routes in India: ${ROUTES.length} City-to-City Routes`,
-  description: "Every CarFlit car transport route between 15 Indian cities, with distance, transit days and price. Pune, Mumbai, Delhi, Bengaluru, Chennai and more.",
+  description: "Every CarFlit car transport route between 21 Indian cities, with distance, transit days and price. Pune, Mumbai, Delhi, Bengaluru, Chennai and more.",
   path: "/car-transport-routes",
 });
 
@@ -15,7 +15,7 @@ export default function RoutesHub() {
     <>
       <S.PageHero
         crumbs={[["/car-transport", "Car Transport"], [null, "All routes"]]}
-        kicker={`${ROUTES.length} routes · 15 cities`}
+        kicker={`${ROUTES.length} routes · ${CITIES.length} cities`}
         title="Car transport routes"
         hl="across India"
         lead="Pick your route for distance, transit time, indicative charges and a guide to shifting your car between those two cities."

@@ -18,8 +18,17 @@ export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [dropShut, setDropShut] = useState(false); // hides the desktop dropdown right after a click
 
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    setOpen(false);
+    // the clicked link keeps focus after navigation, which kept the dropdown open: drop that focus
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  }, [path]);
+  const closeDrop = (e) => {
+    e.currentTarget.blur();
+    setDropShut(true);
+  };
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 8);
     f();
@@ -36,13 +45,13 @@ export default function Header() {
         <nav className={`nav ${open ? "nav--open" : ""}`} aria-label="Main">
           {NAV.map((item) =>
             item.children ? (
-              <div key={item.href} className="nav__drop">
-                <Link href={item.href} className={`nav__a ${item.children.some((c) => isActive(c.href)) ? "is-active" : ""}`}>
+              <div key={item.href} className={`nav__drop ${dropShut ? "nav__drop--shut" : ""}`} onMouseLeave={() => setDropShut(false)} onMouseEnter={() => setDropShut(false)}>
+                <Link href={item.href} onClick={closeDrop} className={`nav__a ${item.children.some((c) => isActive(c.href)) ? "is-active" : ""}`}>
                   {item.label} <Icon name="chevron" size={14} />
                 </Link>
                 <div className="nav__menu">
                   {item.children.map((c) => (
-                    <Link key={c.href} href={c.href}>{c.label}</Link>
+                    <Link key={c.href} href={c.href} onClick={closeDrop}>{c.label}</Link>
                   ))}
                 </div>
               </div>

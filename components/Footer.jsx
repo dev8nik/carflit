@@ -25,6 +25,7 @@ export default function Footer() {
           <Link href="/services">Services</Link>
           <Link href="/about-us">About Us</Link>
           <Link href="/contact-us">Contact Us</Link>
+          <Link href="/blog">Blog</Link>
           <Link href="/faqs">FAQs</Link>
           <Link href="/car-shifting-guide">Car Shifting Guide</Link>
           <Link href="/car-transport-cost-calculator">Cost Calculator</Link>
@@ -36,11 +37,13 @@ export default function Footer() {
           <Link href="/our-process">Doorstep Pickup</Link>
           <Link href="/pricing">Pricing Guide</Link>
           <Link href="/car-transport-routes">All Routes</Link>
+          <Link href="/car-transport-odisha">Car Transport in Odisha</Link>
         </div>
         <div className="ftr__contact">
           <p className="ftr__h">Get in Touch</p>
+          <Link href="/contact-us#office" className="ftr__addr"><Icon name="pin" size={18} /> <span>{SITE.address.line1}, {SITE.address.locality}, {SITE.address.city} – {SITE.address.postalCode}</span></Link>
           <Link href="/contact-us"><Icon name="form" size={18} /> Request a free quote</Link>
-          <Link href="/cities"><Icon name="pin" size={18} /> Pan India Service</Link>
+          <Link href="/cities"><Icon name="globe" size={18} /> Pan India Service</Link>
         </div>
         {socials.length > 0 && (
           <div>

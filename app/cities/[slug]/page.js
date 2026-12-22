@@ -109,7 +109,7 @@ export default async function CityPage({ params }) {
               "**Inspection report** at pickup and delivery",
               `**Delivery** to ${out.length} cities and towns on our routes`,
             ],
-            links: [["/car-shifting-guide", "Car shifting guide"], ["/car-transport-cost-calculator", "Cost calculator"], ["/pricing", "Pricing"]],
+            links: [...(c.state === "Odisha" ? [["/car-transport-odisha", "Car transport across Odisha"]] : []), ["/car-shifting-guide", "Car shifting guide"], ["/car-transport-cost-calculator", "Cost calculator"], ["/pricing", "Pricing"]],
           },
         ]}
       />

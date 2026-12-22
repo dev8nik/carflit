@@ -5,10 +5,11 @@ import { pageMeta, faqLd } from "@/lib/seo";
 import { POPULAR, inr } from "@/lib/routes";
 import { PHASES } from "@/lib/guide";
 import Calculator from "@/components/Calculator";
+import { getPosts } from "@/lib/blog";
 
 export const metadata = pageMeta({
   title: { absolute: "CarFlit | Car Transport & Car Shifting Services Across India" },
-  description: "Door-to-door car transport across India: insured car carriers, photo inspection at both ends and a fixed all-in price. 15 cities, 210 routes. Free quote.",
+  description: "Door-to-door car transport across India: insured car carriers, photo inspection at both ends and a fixed all-in price. 21 cities, 350+ routes. Free quote.",
   path: "/",
 });
 
@@ -29,7 +30,7 @@ export default function Home() {
       <S.PriceTable />
       <S.FactorMeter lead="Six things decide your quote. Here’s how much each one matters." items={I.PRICE_FACTORS} />
       <S.BarChart tint kicker="Transit time" title="How long it" hl="takes" lead="Typical door-to-door time by distance." items={I.TRANSIT_BARS} note="Indicative. Your quote gives your exact delivery window." />
-      <S.IndiaRoutes title="Car transport across" hl="India" lead="Doorstep pickup in 15 cities and regular routes between them." hubs={I.NATIONAL_HUBS} />
+      <S.IndiaRoutes title="Car transport across" hl="India" lead="Doorstep pickup in 21 cities and regular routes between them." hubs={I.NATIONAL_HUBS} />
       <S.LinkGrid
         kicker="Popular routes"
         title="Most booked car transport"
@@ -49,6 +50,7 @@ export default function Home() {
       <S.PhaseChecklist title="Car shifting checklist:" hl="before, during & after" cols={PHASES} link={["/car-shifting-guide", "Read the complete car shifting guide"]} />
       <S.DoDont lead="Small things that make pickup day quick and protect you if there’s ever a claim." dos={I.DOS} donts={I.DONTS} />
       <S.CityGrid />
+      <S.LinkGrid tint kicker="From the blog" title="Car shifting" hl="guides & tips" items={getPosts().slice(0, 3).map((p) => ({ href: `/blog/${p.slug}`, title: p.title, meta: `${p.category} · ${p.minutes} min read`, sub: "Read article" }))} />
       <S.Reviews items={C.REVIEWS} />
       <S.FAQ items={C.BASE_FAQ} />
       <S.CtaBand />

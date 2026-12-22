@@ -6,6 +6,7 @@ import { pageMeta } from "@/lib/seo";
 import { POPULAR, inr } from "@/lib/routes";
 import Calculator from "@/components/Calculator";
 import { PRICING_BLOCKS } from "@/lib/guide";
+import { RATE_CARD } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Car Transport Charges in India: Price Guide",
@@ -28,6 +29,7 @@ export default function Pricing() {
       />
       {/* 2 */}
       <S.PriceTable kicker="Price guide" title="Indicative" hl="price ranges" />
+      <S.RateCard card={RATE_CARD} tint lead="Market-standard prices by distance and car type. Pick your column and row for a typical range." />
       <section className="sec sec--tint">
         <div className="wrap">
           <div className="shead shead--c"><span className="kicker">Free tool</span><h2><span className="shead__t">Calculate your <span className="hl">car transport cost</span></span></h2></div>
@@ -101,7 +103,7 @@ export default function Pricing() {
       <S.PromiseBand items={C.PROMISES} />
       {/* 10 */}
       <S.LinkGrid kicker="Popular routes" title="Charges on" hl="popular routes" items={POPULAR.map((r) => ({ href: `/car-transport/${r.slug}`, title: `${r.from.short} to ${r.to.short}`, meta: `~${r.km.toLocaleString("en-IN")} km · ${r.days.text} days`, sub: `from ${inr(r.price.lo)}` }))} cols={4} />
-      <p className="ig-note" style={{ marginTop: -40, marginBottom: 40 }}><a href="/car-transport-routes" className="hl">See all 210 car transport routes →</a></p>
+      <p className="ig-note" style={{ marginTop: -40, marginBottom: 40 }}><a href="/car-transport-routes" className="hl">See all car transport routes →</a></p>
       {/* 11 */}
       <S.Checklist
         kicker="Included"

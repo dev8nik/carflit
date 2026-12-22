@@ -4,6 +4,7 @@ import * as I from "@/lib/infographics";
 import { ROUTES, getRoute, routesFrom, routesTo, inr, ALT_NAMES } from "@/lib/routes";
 import { routeMeta, routeIntro, routeCare, routeDays, routeRates, routeFaqs, routeTerms, haulType } from "@/lib/route-content";
 import { PHASES, DOCUMENTS } from "@/lib/guide";
+import { corridorFor } from "@/lib/corridors";
 import { pageMeta, serviceLd, faqLd } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -31,6 +32,7 @@ export default async function RoutePage({ params }) {
   const moreTo = routesTo(t.slug).filter((x) => x.from.slug !== f.slug).slice(0, 8);
   const intro = routeIntro(r);
   const tAlt = ALT_NAMES[t.short]?.length ? ` (${ALT_NAMES[t.short][0]})` : "";
+  const cor = corridorFor(f.short, t.short);
 
   return (
     <>
@@ -79,9 +81,23 @@ export default async function RoutePage({ params }) {
           },
         ]}
       />
+      {cor && (
+        <S.Prose
+          tint
+          toc={false}
+          blocks={[
+            {
+              h: `Road guide: ${f.short} to ${t.short}`,
+              p: [`Carriers on this route take ${cor.road}, passing ${cor.via.join(", ")}.`, ...cor.notes],
+              list: cor.watch.map((w) => `**Watch for:** ${w}`),
+              tip: `Best time to move: ${cor.best}`,
+            },
+          ]}
+        />
+      )}
       {/* 4 map */}
       <S.IndiaRoutes
-        tint
+        tint={!cor}
         kicker="Route map"
         title={`${f.short} to ${t.short}`}
         hl="on the map"

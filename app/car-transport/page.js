@@ -8,7 +8,7 @@ import { PILLAR_BLOCKS } from "@/lib/guide";
 
 export const metadata = pageMeta({
   title: "Door-to-Door Car Transport Service: Open & Enclosed Carriers",
-  description: "Door-to-door car transport between Indian cities on open or enclosed carriers. Photo inspection, insurance and GST included. 210 routes. Free quote.",
+  description: "Door-to-door car transport between Indian cities on open or enclosed carriers. Photo inspection, insurance and GST included. 350+ routes. Free quote.",
   path: "/car-transport",
 });
 
@@ -80,7 +80,7 @@ export default function CarTransport() {
       {/* 12 */}
       <S.BarChart tint kicker="Transit time" title="How long car transport" hl="takes" items={I.TRANSIT_BARS} note="Indicative. Your quote gives your exact delivery window." />
       <S.LinkGrid kicker="Popular routes" title="Popular car transport" hl="routes" items={POPULAR.map((r) => ({ href: `/car-transport/${r.slug}`, title: `${r.from.short} to ${r.to.short}`, meta: `~${r.km.toLocaleString("en-IN")} km · ${r.days.text} days`, sub: `from ${inr(r.price.lo)}` }))} cols={4} />
-      <p className="ig-note" style={{ marginTop: -40, marginBottom: 40 }}><a href="/car-transport-routes" className="hl">See all 210 car transport routes →</a></p>
+      <p className="ig-note" style={{ marginTop: -40, marginBottom: 40 }}><a href="/car-transport-routes" className="hl">See all car transport routes →</a></p>
       {/* 13 */}
       <S.CityGrid title="Car pickup" hl="cities" />
       {/* 14 */}
