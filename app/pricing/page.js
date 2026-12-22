@@ -1,10 +1,11 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
+import * as I from "@/lib/infographics";
 
 export const metadata = {
   title: "Car Transport Charges: Pricing Guide",
-  description: "Indicative car transport prices across India by distance, what changes the price, and what’s included in a Cloud Movers quote.",
+  description: "Indicative car transport prices across India by distance, what changes the price, and what’s included in a CarFlit quote.",
 };
 
 export default function Pricing() {
@@ -24,6 +25,7 @@ export default function Pricing() {
       {/* 2 */}
       <S.PriceTable kicker="Price guide" title="Indicative" hl="price ranges" />
       {/* 3 */}
+      <S.FactorMeter tint lead="Six things decide your quote. Here’s how much each one moves it." items={I.PRICE_FACTORS} />
       <S.Tiles
         kicker="What changes it"
         title="Six things that set"
@@ -43,7 +45,7 @@ export default function Pricing() {
         kicker="Read the fine print"
         title="Our quote vs. a"
         hl="‘cheap’ quote"
-        cols={["Cloud Movers quote", "Typical low quote"]}
+        cols={["CarFlit quote", "Typical low quote"]}
         rows={[
           ["GST", "Included", "Added later"],
           ["Transit insurance", "Included", "Extra or ‘optional’"],
@@ -54,6 +56,7 @@ export default function Pricing() {
         ]}
       />
       {/* 5 */}
+      <S.VsCards a="Open carrier" b="Enclosed carrier" rows={I.OPEN_VS_ENCLOSED} lead="Price against protection. More dots = better on that point." />
       <S.OptionCards kicker="Carrier types" title="How carrier choice" hl="affects price" items={C.CARRIERS} />
       {/* 6 */}
       <S.Myths
@@ -67,6 +70,7 @@ export default function Pricing() {
         ]}
       />
       {/* 7 */}
+      <S.BarChart tint kicker="Transit time" title="What you get for" hl="the distance" items={I.TRANSIT_BARS} note="Indicative. Your quote gives your exact delivery window." />
       <S.NumberedTips
         kicker="Save a little"
         title="Ways to bring the"
@@ -83,6 +87,7 @@ export default function Pricing() {
       {/* 8 */}
       <S.Seasons items={C.SEASONS} />
       {/* 9 */}
+      <S.StatCards kicker="Price promise" title="No surprises on" hl="delivery day" items={I.KEY_FACTS} />
       <S.PromiseBand items={C.PROMISES} />
       {/* 10 */}
       <S.RouteBoard title="Check a" hl="route price" routes={routes} />
@@ -97,6 +102,7 @@ export default function Pricing() {
       {/* 12 */}
       <S.WhyQuote title="Your exact price," hl="in a minute" lead="Fill in four fields and we’ll call you with a fixed figure." points={C.WHY_POINTS} cta={false} form={{ source: "pricing-why" }} />
       {/* 13 */}
+      <S.Glossary tint kicker="Pricing terms" title="What’s in" hl="a quote" items={I.PRICE_GLOSSARY} />
       <S.CityGrid />
       {/* 14 */}
       <S.FAQ

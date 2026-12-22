@@ -1,9 +1,10 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
+import * as I from "@/lib/infographics";
 
 export const metadata = {
   title: "About Us: The People Who Move Your Car",
-  description: "Cloud Movers only moves cars. Here’s how we work, what we refuse to cut corners on, and who you’ll deal with.",
+  description: "CarFlit only moves cars. Here’s how we work, what we refuse to cut corners on, and who you’ll deal with.",
 };
 
 export default function About() {
@@ -32,6 +33,7 @@ export default function About() {
         note="A strap goes through the wheel, never over the body. If you ever see a strap touching paint, stop the loading and call your coordinator. You’re allowed to."
       />
       {/* 3 */}
+      <S.StatCards kicker="At a glance" title="CarFlit" hl="in numbers" items={I.KEY_FACTS} />
       <S.PromiseBand items={C.PROMISES} />
       {/* 4 */}
       <S.Tiles
@@ -74,10 +76,12 @@ export default function About() {
         ]}
       />
       {/* 7 */}
+      <S.Layers tint kicker="How we protect cars" title="Six layers of" hl="care" lead="We built our process around one question: what could go wrong, and how do we stop it?" items={I.PROTECTION} />
       <S.PullNote text="We’d rather lose a booking by quoting honestly than win it with a price that grows on delivery day." />
       {/* 8 */}
-      <S.WhyQuote title="Why people choose" hl="Cloud Movers" lead="Moving a vehicle shouldn’t feel like a gamble." points={C.WHY_POINTS} form={{ source: "about-why" }} />
+      <S.WhyQuote title="Why people choose" hl="CarFlit" lead="Moving a vehicle shouldn’t feel like a gamble." points={C.WHY_POINTS} form={{ source: "about-why" }} />
       {/* 9 */}
+      <S.UseCases items={I.USE_CASES} />
       <S.NumberedTips
         kicker="Things we won’t do"
         title="What you won’t"
@@ -98,8 +102,10 @@ export default function About() {
       {/* 12 */}
       <S.ProcessRoute kicker="The short version" title="How a move" hl="works" steps={C.PROCESS} />
       {/* 13 */}
+      <S.IndiaRoutes tint title="Where we" hl="operate" lead="Doorstep pickup in 15 cities, with regular routes connecting north, south, east and west." hubs={I.NATIONAL_HUBS} />
       <S.CityGrid />
       {/* 14 */}
+      <S.Glossary items={I.GLOSSARY} />
       <S.FAQ
         title="About"
         hl="the company"
@@ -107,7 +113,7 @@ export default function About() {
         items={[
           ["Do you own your carriers?", "We run our own pickup crews and yard, and work with a vetted group of long-distance carrier operators who follow our loading and inspection rules. Your coordinator tells you exactly which carrier your vehicle is on."],
           ["Do you move household goods too?", "No. We only move cars, and that’s on purpose. If you also need household shifting, we’re happy to plan dates around your packers."],
-          ["Is Cloud Movers a registered company?", "Yes. Our GST and company details are printed on every consignment note and invoice."],
+          ["Is CarFlit a registered company?", "Yes. Our GST and company details are printed on every consignment note and invoice."],
           ["Do you work with dealers and companies?", "Yes. We move vehicles for dealerships, rental fleets and employee relocations. Mention it when you request a quote and we’ll set up a business account."],
         ]}
       />

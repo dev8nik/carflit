@@ -32,7 +32,7 @@ export default function VideoButton() {
             <button className="modal__x" onClick={() => setOpen(false)} aria-label="Close"><Icon name="x" /></button>
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${SITE.youtubeId}?autoplay=1&rel=0`}
-              title="Cloud Movers video"
+              title="CarFlit video"
               allow="autoplay; encrypted-media; picture-in-picture"
               allowFullScreen
             />

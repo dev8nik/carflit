@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@fontsource/figtree": "^5.3.1",
-    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "next": "15.5.29",
     "nodemailer": "^10.6.7",
     "react": "19.1.1",

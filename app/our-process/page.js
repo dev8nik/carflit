@@ -1,5 +1,6 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
+import * as I from "@/lib/infographics";
 
 export const metadata = {
   title: "Our Process: How We Move Your Car",
@@ -22,6 +23,7 @@ export default function Process() {
       {/* 2 */}
       <S.ProcessRoute kicker="Overview" title="Five steps," hl="one coordinator" steps={C.PROCESS} />
       {/* 3 */}
+      <S.FlowDiagram tint kicker="At a glance" title="The journey in" hl="six stages" steps={I.JOURNEY} />
       <S.Timeline
         kicker="Day by day"
         title="A typical"
@@ -37,6 +39,7 @@ export default function Process() {
         ]}
       />
       {/* 4 */}
+      <S.CarInspection lead="Eight points photographed at pickup and checked again at delivery." points={I.INSPECTION_POINTS} />
       <S.Checklist
         kicker="Inspection"
         title="What we check at"
@@ -63,6 +66,7 @@ export default function Process() {
       {/* 7 */}
       <S.Tiles kicker="From you" title="What we" hl="need" items={C.DOCS_NEEDED} style="tint" />
       {/* 8 */}
+      <S.Layers tint kicker="Protection" title="Six layers of" hl="protection" items={I.PROTECTION} />
       <S.NumberedTips
         kicker="Before pickup"
         title="Six things to do"
@@ -77,6 +81,7 @@ export default function Process() {
         ]}
       />
       {/* 9 */}
+      <S.DayPlan kicker="Getting ready" title="Your prep" hl="countdown" days={I.PREP_DAYS} />
       <S.SplitStory
         kicker="If something goes wrong"
         title="How a damage claim"
@@ -91,6 +96,7 @@ export default function Process() {
       {/* 10 */}
       <S.PromiseBand items={C.PROMISES} />
       {/* 11 */}
+      <S.DoDont tint dos={I.DOS} donts={I.DONTS} />
       <S.Seasons items={C.SEASONS} />
       {/* 12 */}
       <S.Myths items={C.MYTHS} />

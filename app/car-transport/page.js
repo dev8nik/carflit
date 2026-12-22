@@ -1,6 +1,7 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
+import * as I from "@/lib/infographics";
 
 export const metadata = {
   title: "Car Transport Services in India: Door-to-Door Car Shifting",
@@ -38,6 +39,7 @@ export default function CarTransport() {
       {/* 4 */}
       <S.OptionCards kicker="Carrier options" title="Open, enclosed or" hl="just yours" items={C.CARRIERS} />
       {/* 5 */}
+      <S.VsCards tint a="Open carrier" b="Enclosed carrier" rows={I.OPEN_VS_ENCLOSED} lead="More dots = better on that point." />
       <S.Checklist
         kicker="Before pickup"
         title="Get your car"
@@ -47,6 +49,7 @@ export default function CarTransport() {
         items={["Wash the car so marks are easy to see", "Remove dashcams, phone holders & air fresheners", "Empty the boot and glovebox", "Fold mirrors and lower the antenna", "Note your odometer reading", "Fuel at about a quarter tank", "Check tyre pressure and battery", "Keep one key and the RC copy ready"]}
       />
       {/* 6 */}
+      <S.CarInspection lead="Eight points recorded with photos before your car moves, and checked again at delivery." points={I.INSPECTION_POINTS} />
       <S.ProcessRoute
         kicker="How it works"
         title="How your car"
@@ -62,14 +65,17 @@ export default function CarTransport() {
       {/* 7 */}
       <S.Tiles kicker="Car types" title="From a Kwid to a" hl="Land Cruiser" items={C.VEHICLE_TILES.slice(0, 4)} style="tint" />
       {/* 8 */}
+      <S.Layers tint kicker="Protection" title="Six layers between your car and" hl="the road" items={I.PROTECTION} />
       <S.PriceTable focus="car" title="Car transport" hl="price guide" />
       {/* 9 */}
       <S.Tiles kicker="Documents" title="What to keep" hl="handy" items={C.DOCS_NEEDED} />
       {/* 10 */}
+      <S.DayPlan kicker="Getting ready" title="Your prep" hl="countdown" lead="A simple timeline so nothing is left to the last minute." days={I.PREP_DAYS} />
       <S.Myths items={C.MYTHS} />
       {/* 11 */}
       <S.PromiseBand items={C.PROMISES} />
       {/* 12 */}
+      <S.BarChart tint kicker="Transit time" title="How long car transport" hl="takes" items={I.TRANSIT_BARS} note="Indicative. Your quote gives your exact delivery window." />
       <S.RouteBoard title="Popular car" hl="routes" routes={routes} />
       {/* 13 */}
       <S.CityGrid title="Car pickup" hl="cities" />

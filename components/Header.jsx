@@ -4,17 +4,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV, SITE } from "@/lib/site";
 import Icon from "./Icon";
-import { LogoMark } from "./Art";
 import { openQuote } from "./QuoteModal";
 
 export function Logo({ light = false }) {
   return (
     <Link href="/" className={`logo ${light ? "logo--light" : ""}`} aria-label={`${SITE.name} home`}>
-      <LogoMark light={light} className="logo__mark" />
-      <span className="logo__text">
-        <span className="logo__word">Cloud<br /><b>Movers</b></span>
-        <span className="logo__tag">{SITE.tagline}</span>
-      </span>
+      <img src={light ? "/brand/carflit-logo-white.svg" : "/brand/carflit-logo.svg"} alt={SITE.name} width="200" height="48" className="logo__img" />
     </Link>
   );
 }
@@ -57,13 +52,8 @@ export default function Header() {
               </Link>
             )
           )}
-          <a className="nav__mobile-call" href={SITE.phoneHref}><Icon name="phone" size={18} /> {SITE.phone}</a>
           <button className="btn btn--primary nav__mobile-cta" onClick={() => openQuote()}>Get Free Quote <Icon name="arrow" size={16} /></button>
         </nav>
-        <a className="hdr__call" href={SITE.phoneHref}>
-          <Icon name="phone" size={26} />
-          <span><small>Call Us Anytime</small><b>{SITE.phone}</b></span>
-        </a>
         <button className="btn btn--primary hdr__cta" onClick={() => openQuote()}>
           Get Free Quote <Icon name="arrow" size={16} />
         </button>

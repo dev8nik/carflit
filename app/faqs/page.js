@@ -1,5 +1,6 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
+import * as I from "@/lib/infographics";
 
 export const metadata = {
   title: "FAQs: Car Transport Questions Answered",
@@ -71,16 +72,22 @@ export default function Faqs() {
         ]}
       />
       {/* 8 */}
+      <S.Glossary tint items={I.GLOSSARY} />
       <S.Tiles kicker="Checklist" title="Documents to" hl="keep ready" items={C.DOCS_NEEDED} />
       {/* 9 */}
+      <S.DoDont dos={I.DOS} donts={I.DONTS} />
       <S.Myths items={C.MYTHS} />
       {/* 10 */}
+      <S.VsCards tint a="Open carrier" b="Enclosed carrier" rows={I.OPEN_VS_ENCLOSED} lead="One of the most common questions, as a picture. More dots = better." />
       <S.PullNote text="If an answer sounds too good to be true, ask a second question. We’d rather you did that with us too." />
       {/* 11 */}
+      <S.FactorMeter lead="The other most common question: why does my price differ from my friend’s?" items={I.PRICE_FACTORS} />
       <S.ProcessRoute kicker="Recap" title="How it all" hl="fits together" steps={C.PROCESS} />
       {/* 12 */}
+      <S.CarInspection tint lead="What gets photographed and checked, at both ends." points={I.INSPECTION_POINTS} />
       <S.Seasons items={C.SEASONS} />
       {/* 13 */}
+      <S.StatCards kicker="Quick facts" title="Short answers in" hl="numbers" items={I.PROMISE_FACTS} />
       <S.CityGrid />
       {/* 14 */}
       <S.WhyQuote title="Ask your question" hl="with a quote" lead="Get a free quote and ask anything on the call." points={C.WHY_POINTS} cta={false} form={{ source: "faqs-why" }} />

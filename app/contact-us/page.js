@@ -1,6 +1,7 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
+import * as I from "@/lib/infographics";
 
 export const metadata = {
   title: "Contact Us: Request a Free Car Transport Quote",
@@ -23,6 +24,7 @@ export default function Contact() {
         note="Tip: add your moving date. It helps us give you a firmer price."
       />
       {/* 2 */}
+      <S.FlowDiagram tint kicker="After you hit send" title="What happens" hl="next" steps={I.AFTER_SUBMIT} />
       <S.Timeline
         kicker="After you submit"
         title="What happens"
@@ -37,6 +39,7 @@ export default function Contact() {
       {/* 3 */}
       <S.Tiles kicker="Have these ready" title="Speeds up" hl="the call" items={C.DOCS_NEEDED} style="tint" />
       {/* 4 */}
+      <S.StatCards kicker="Our promise" title="What you can" hl="count on" items={I.PROMISE_FACTS} />
       <S.NumberedTips
         kicker="Better quotes"
         title="How to get the most"
@@ -65,18 +68,21 @@ export default function Contact() {
         ]}
       />
       {/* 7 */}
+      <S.DayPlan tint kicker="Typical timeline" title="From booking to" hl="delivery" days={I.MOVE_WEEK} />
       <S.PromiseBand items={C.PROMISES} />
       {/* 8 */}
       <S.ProcessRoute kicker="How it works" title="From form to" hl="handover" steps={C.PROCESS} />
       {/* 9 */}
       <S.CityGrid />
       {/* 10 */}
+      <S.UseCases items={I.USE_CASES} />
       <S.RouteBoard routes={routes} />
       {/* 11 */}
       <S.Seasons items={C.SEASONS} />
       {/* 12 */}
       <S.Myths items={C.MYTHS} />
       {/* 13 */}
+      <S.Glossary tint items={I.GLOSSARY} />
       <S.PullNote text="You should know your price, your date and your coordinator’s name before your vehicle moves a metre." />
       {/* 14 */}
       <S.FAQ

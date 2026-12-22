@@ -1,7 +1,7 @@
 "use client";
 import { useId, useState } from "react";
 import Icon from "./Icon";
-import { VEHICLE_OPTIONS, SITE } from "@/lib/site";
+import { VEHICLE_OPTIONS } from "@/lib/site";
 import { CITIES } from "@/lib/cities";
 import { collectClientInfo } from "@/lib/tracker";
 
@@ -54,7 +54,7 @@ export default function QuoteForm({
       setRef(json.ref);
       setState("done");
     } catch (e2) {
-      setErr(e2 instanceof TypeError ? `Couldn’t connect. Please try again, or call us on ${SITE.phone}.` : e2.message);
+      setErr(e2 instanceof TypeError ? "Couldn’t connect. Please check your internet and try again." : e2.message);
       setState("idle");
     }
   }
@@ -126,7 +126,7 @@ export default function QuoteForm({
         )}
         {/* spam trap: real people never see or fill this */}
         <label className="qf-hp" aria-hidden="true">
-          Company <input name="company" tabIndex={-1} autoComplete="off" />
+          Leave this empty <input name="hp_extra_info" tabIndex={-1} autoComplete="new-password" />
         </label>
         <datalist id={`${uid}-c`}>{CITY_NAMES.map((c) => <option key={c} value={c} />)}</datalist>
         <button className="btn btn--primary qf-submit" disabled={state === "sending"}>

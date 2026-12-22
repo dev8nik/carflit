@@ -1,6 +1,7 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
+import * as I from "@/lib/infographics";
 
 export const metadata = {
   title: "Cities We Serve: Car Transport Across India",
@@ -38,6 +39,7 @@ export default function Cities() {
         }))}
       />
       {/* 4 */}
+      <S.IndiaRoutes title="Our routes on" hl="the map" lead="Orange dots are major hubs; green dots are destinations we run to regularly." hubs={I.NATIONAL_HUBS} />
       <S.RouteBoard routes={routes} />
       {/* 5 */}
       <S.Tiles
@@ -52,20 +54,24 @@ export default function Cities() {
         ]}
       />
       {/* 6 */}
+      <S.StatCards tint kicker="Same standard everywhere" title="What every city" hl="gets" items={I.KEY_FACTS} />
       <S.PromiseBand items={C.PROMISES} />
       {/* 7 */}
       <S.ProcessRoute kicker="Same everywhere" title="One process in" hl="every city" steps={C.PROCESS} />
       {/* 8 */}
+      <S.FlowDiagram tint kicker="City to city" title="How a cross-country" hl="move runs" steps={I.JOURNEY} />
       <S.Seasons items={C.SEASONS} />
       {/* 9 */}
       <S.Chips kicker="Also on our routes" title="Towns we pass" hl="through" lead="We can often pick up or drop off along these routes. Ask with your quote." chips={Array.from(new Set(CITIES.flatMap((c) => c.routes.map((r) => r[0])))).filter((n) => !CITIES.some((c) => c.short === n))} />
       {/* 10 */}
       <S.PriceTable />
       {/* 11 */}
+      <S.BarChart kicker="Transit time" title="Distance vs" hl="delivery time" items={I.TRANSIT_BARS} note="Indicative. Your quote gives your exact delivery window." />
       <S.CompareTable kicker="Worth comparing" title="Ship it or" hl="drive it?" {...C.COMPARE} />
       {/* 12 */}
       <S.Myths items={C.MYTHS} />
       {/* 13 */}
+      <S.UseCases tint items={I.USE_CASES} />
       <S.WhyQuote title="Don’t see your city?" hl="Ask anyway." lead="If your town is on or near one of our routes, there’s a good chance we can help." points={C.WHY_POINTS} cta={false} form={{ source: "cities-why" }} />
       {/* 14 */}
       <S.FAQ

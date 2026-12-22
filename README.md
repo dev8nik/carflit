@@ -1,4 +1,4 @@
-# Cloud Movers: car transport website (Next.js)
+# CarFlit: car shifting website (Next.js)
 
 ## Run it
 ```bash
@@ -14,10 +14,11 @@ Home, About Us, Services, Car Transport, Our Process, Pricing, FAQs, Contact, Ci
 plus 15 city pages at /cities/[slug]. The old /bike-transport address redirects to /car-transport.
 
 ## Where to edit
-- `lib/site.js`: name, phone, email, domain, menu, YouTube video ID, social links, indicative prices, car types
+- `lib/site.js`: name, domain, menu, YouTube video ID, social links, indicative prices, car types
 - `lib/content.js`: shared copy (home services, why-choose points, steps, FAQs …) and **REVIEWS**
 - `lib/cities.js`: city content, localities, routes (add a city here to get a new page)
 - `components/sections/index.jsx`: all reusable sections
+- `components/sections/infographics.jsx` + `lib/infographics.js`: infographic sections (stats, bar charts, journey flow, car inspection, protection layers, India route map, price factors, prep countdown, do's & don'ts, glossary, use cases, open vs enclosed)
 - `components/Art.jsx`: the SVG illustrations (truck, cars, house, India map, logo)
 - `app/globals.css`: colours, fonts, layout
 
@@ -36,7 +37,9 @@ Set these environment variables (in `.env.local`, or in your host's settings, e.
 | `SMTP_PORT` | `465` |
 | `SMTP_USER` | `yourname@gmail.com` |
 | `SMTP_PASS` | a Gmail **App Password** (Google Account → Security → 2-Step Verification → App passwords) |
-| `MAIL_TO` | `info@cloudmovers.in` (where leads go) |
+| `MAIL_TO` | the inbox where leads should go |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.carflit.in` (your live address) |
+| `MAIL_CHECK_KEY` | any secret word; turns on the email setup check below |
 
 Each email is plain text with: name, mobile, email, car type & model, shifting date, from/to city,
 then the customer's IP address, approximate city / state / country, browser, operating system and device type,
@@ -49,3 +52,16 @@ The page history is kept in the visitor's own browser and only sent with a quote
 this in one line. Mention it in your privacy policy as well.
 
 If SMTP isn't set up, leads are printed to the server log instead, so nothing is lost while you test.
+
+### If quote emails don't arrive
+1. After adding or changing environment variables, **redeploy**. Running sites don't pick up new values.
+2. On Vercel, make sure each variable is ticked for **Production**.
+3. Open `https://your-site/api/quote?check=YOUR_MAIL_CHECK_KEY`. It logs in to your mail server and shows the exact problem.
+   Add `&send=1` to also send a test email.
+4. Gmail needs an **App Password** (16 letters), not your normal password. Check the Spam folder too.
+5. Your host's function logs show `[quote] email sent` or `[quote] EMAIL FAILED` with the reason for every request.
+
+## Brand
+Logo files (SVG + HD PNG) are in `public/brand/`: primary lockup, white version for dark backgrounds,
+app icon (navy and orange), stacked one-colour and wordmark only. Favicons are `app/favicon.ico`, `app/icon.svg`
+and `app/apple-icon.png`. Colours: Route Navy #0B1F3A, Flit Orange #F2611D, Highway Mist #EEF1F6. Font: Space Grotesk.

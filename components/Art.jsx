@@ -2,7 +2,7 @@
 import { INDIA_PATH, INDIA_VIEWBOX } from "@/lib/india-map";
 
 const INK = "#0b1f3a";
-const GREEN = "#1e8e3e";
+const GREEN = "#F2611D";
 
 /* ── side-view cars (face right). Natural size 284 × 112 ── */
 export function Sedan({ x = 0, y = 0, w = 284, color = "#ffffff", glass = "#1f2f4a", shade = "#dfe5ee" }) {
@@ -76,7 +76,7 @@ export function CarrierTruck({ className = "" }) {
   const frame = "#e0601f";
   const frameD = "#b9480f";
   return (
-    <svg className={className} viewBox="0 0 1000 470" role="img" aria-label="Cloud Movers car carrier truck loaded with six cars">
+    <svg className={className} viewBox="0 0 1000 470" role="img" aria-label="CarFlit car carrier truck loaded with six cars">
       <ellipse cx="500" cy="440" rx="480" ry="16" fill={INK} opacity=".18" />
       {/* trailer frame */}
       <rect x="30" y="96" width="720" height="9" rx="3" fill={frame} />
@@ -99,7 +99,7 @@ export function CarrierTruck({ className = "" }) {
       <path d="M896 138 L922 136 L900 196 Z" fill="#fff" opacity=".16" />
       <rect x="790" y="132" width="80" height="92" rx="8" fill="#1f2f4a" />
       <path d="M770 300 H972 V330 H770 Z" fill={GREEN} />
-      <path d="M770 330 H972 V344 H770 Z" fill="#146c2e" />
+      <path d="M770 330 H972 V344 H770 Z" fill="#D9500F" />
       <g transform="translate(788 240)">
         <rect width="92" height="50" rx="8" fill="#fff" stroke="#dfe5ee" strokeWidth="2" />
         <g transform="translate(6 9) scale(.36)"><LogoInner /></g>
@@ -148,7 +148,7 @@ export function ArtEnclosed() {
     <svg viewBox="0 0 300 130" aria-hidden="true">
       <ellipse cx="150" cy="120" rx="135" ry="7" fill={INK} opacity=".12" />
       <rect x="10" y="12" width="196" height="88" rx="6" fill={GREEN} stroke={INK} strokeWidth="2.5" />
-      <rect x="10" y="12" width="196" height="16" rx="6" fill="#146c2e" />
+      <rect x="10" y="12" width="196" height="16" rx="6" fill="#D9500F" />
       <g transform="translate(46 44) scale(.44)"><Sedan color="#ffffff" /></g>
       <path d="M206 40 H252 L286 74 V104 H206 Z" fill="#fff" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
       <path d="M216 48 H248 L272 72 H216 Z" fill="#1f2f4a" />

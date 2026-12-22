@@ -17,6 +17,7 @@ export default function Footer() {
       <div className="wrap ftr__top">
         <div className="ftr__brand">
           <Logo light />
+          <p className="ftr__tag">{SITE.tagline}</p>
         </div>
         <div>
           <h4>Quick Links</h4>
@@ -34,9 +35,8 @@ export default function Footer() {
           <Link href="/pricing">Pricing Guide</Link>
         </div>
         <div className="ftr__contact">
-          <h4>Contact Us</h4>
-          <a href={SITE.phoneHref}><Icon name="phone" size={18} /> {SITE.phone}</a>
-          <a href={`mailto:${SITE.email}`}><Icon name="mail" size={18} /> {SITE.email}</a>
+          <h4>Get in Touch</h4>
+          <Link href="/contact-us"><Icon name="form" size={18} /> Request a free quote</Link>
           <Link href="/cities"><Icon name="pin" size={18} /> Pan India Service</Link>
         </div>
         {socials.length > 0 && (

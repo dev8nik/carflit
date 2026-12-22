@@ -1,6 +1,7 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
+import * as I from "@/lib/infographics";
 
 export const metadata = {
   title: "Services: Car Transport, Enclosed Carriers & Doorstep Pickup",
@@ -38,20 +39,25 @@ export default function Services() {
         ]}
       />
       {/* 4 */}
+      <S.UseCases tint items={I.USE_CASES} />
       <S.OptionCards kicker="Carrier types" title="Choose how it" hl="travels" items={C.CARRIERS} />
       {/* 5 */}
+      <S.VsCards a="Open carrier" b="Enclosed carrier" rows={I.OPEN_VS_ENCLOSED} lead="More dots = better on that point." />
       <S.Tiles kicker="Vehicles" title="What we" hl="carry" items={C.VEHICLE_TILES} style="tint" />
       {/* 6 */}
       <S.ProcessRoute kicker="Process" title="Same five steps," hl="every time" steps={C.PROCESS} />
       {/* 7 */}
+      <S.FlowDiagram tint kicker="Every service" title="Same journey," hl="every time" steps={I.JOURNEY} />
       <S.PriceTable />
       {/* 8 */}
       <S.CompareTable kicker="Worth comparing" title="Us vs. the" hl="other ways" {...C.COMPARE} />
       {/* 9 */}
       <S.Tiles kicker="Extras" title="Add-ons when you" hl="need them" items={C.ADDONS} />
       {/* 10 */}
+      <S.Layers kicker="Included in every service" title="Six layers of" hl="protection" items={I.PROTECTION} />
       <S.PromiseBand items={C.PROMISES} />
       {/* 11 */}
+      <S.IndiaRoutes tint title="Where our services" hl="run" hubs={I.NATIONAL_HUBS} />
       <S.RouteBoard routes={routes} />
       {/* 12 */}
       <S.Seasons items={C.SEASONS} />

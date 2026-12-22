@@ -42,7 +42,7 @@ export function Hero({ line1 = "Doorstep Car", line2 = "Shifting Services", line
           </div>
         </div>
         <div className="hero__art">
-          <img className="hero__photo" src="/images/hero-truck.jpg" alt="Cloud Movers car carrier truck loaded with cars on the highway" width="1092" height="616" fetchPriority="high" />
+          <img className="hero__photo" src="/images/hero-truck.jpg" alt="CarFlit car carrier truck loaded with cars on the highway" width="1092" height="616" fetchPriority="high" />
           <CarrierTruck className="truck" />
         </div>
       </div>
@@ -488,7 +488,7 @@ export function NumberedTips({ kicker, title, hl, lead, items }) {
 }
 
 /* 23 ─ Pull statement */
-export function PullNote({ text, by = "The Cloud Movers team" }) {
+export function PullNote({ text, by = "The CarFlit team" }) {
   return (
     <section className="pull">
       <div className="wrap">
@@ -501,7 +501,7 @@ export function PullNote({ text, by = "The Cloud Movers team" }) {
   );
 }
 
-/* ═════════ Home page sections (match the Cloud Movers design) ═════════ */
+/* ═════════ Home page sections (match the CarFlit design) ═════════ */
 
 /* Our Services: four illustrated cards */
 export function HomeServices({ title = "Our", hl = "Services", lead = "Complete Car Transportation Solutions", items }) {
@@ -530,7 +530,7 @@ export function HomeServices({ title = "Our", hl = "Services", lead = "Complete 
 }
 
 /* Why Choose: green panel with four round icons */
-export function WhyBox({ title = "Why Choose", hl = "Cloud Movers?", lead = "We make car shifting simple, safe and stress-free.", points, href = "/about-us" }) {
+export function WhyBox({ title = "Why Choose", hl = "CarFlit?", lead = "We make car shifting simple, safe and stress-free.", points, href = "/about-us" }) {
   return (
     <section className="sec sec--tight">
       <div className="wrap">
@@ -618,3 +618,4 @@ export function CtaBand({ title = "Ready to Shift Your Car?", sub = "Get a Free 
     </section>
   );
 }
+export * from "./infographics";

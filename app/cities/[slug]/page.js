@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES, getCity } from "@/lib/cities";
+import * as I from "@/lib/infographics";
 
 export function generateStaticParams() {
   return CITIES.map((c) => ({ slug: c.slug }));
@@ -54,8 +55,10 @@ export default async function CityPage({ params }) {
         note={c.season}
       />
       {/* 4 */}
+      <S.StatCards kicker={`${c.short} at a glance`} title="Car transport from" hl={c.short} items={I.CITY_FACTS(c)} />
       <S.RouteBoard kicker={`From ${c.short}`} title="Routes we run" hl={`from ${c.short}`} routes={routes} lead="Distances are approximate road kilometres, and transit times are typical. Tap a route for a fixed price." />
       {/* 5 */}
+      <S.IndiaRoutes tint kicker="Route map" title={`Where cars go from`} hl={c.short} lead={`Our regular routes out of ${c.short}. Need somewhere else? Ask for a quote.`} hubs={I.cityHub(c)} />
       <S.Chips kicker="Doorstep pickup" title={`Areas we cover in`} hl={c.short} lead={`These are just the areas we visit most. If you’re anywhere in ${c.name}, we’ll come to you.`} chips={c.areas} />
       {/* 6 */}
       <S.ProcessRoute
@@ -71,18 +74,21 @@ export default async function CityPage({ params }) {
         ]}
       />
       {/* 7 */}
+      <S.BarChart kicker="Distances" title={`Routes from ${c.short}`} hl="by distance" items={I.routeBars(c)} note="Approximate road distance. Transit days are indicative." />
       <S.PriceTable lead={`Indicative door-to-door prices for one vehicle from ${c.short}, with GST and transit insurance included. Your fixed quote depends on the exact route and date.`} />
       {/* 8 */}
       <S.OptionCards kicker="Carrier options" title={`Choose how it leaves`} hl={c.short} items={C.CARRIERS} />
       {/* 9 */}
       <S.Tiles kicker="What we carry" title="Hatchbacks, SUVs and" hl="everything in between" items={C.VEHICLE_TILES} style="tint" />
       {/* 10 */}
+      <S.DayPlan tint kicker="Getting ready" title="Your prep" hl="countdown" days={I.PREP_DAYS} />
       <S.PromiseBand items={C.PROMISES} />
       {/* 11 */}
       <S.CompareTable kicker="Worth comparing" title={`Driving out of ${c.short}`} hl="vs. shipping" {...C.COMPARE} />
       {/* 12 */}
       <S.Tiles kicker="Paperwork" title="What to keep" hl="ready" items={C.DOCS_NEEDED} />
       {/* 13 */}
+      <S.DoDont dos={I.DOS} donts={I.DONTS} />
       <S.CityGrid kicker="Other cities" title="We also" hl="pick up from" exclude={c.slug} />
       {/* 14 */}
       <S.FAQ
