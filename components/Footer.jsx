@@ -20,28 +20,31 @@ export default function Footer() {
           <p className="ftr__tag">{SITE.tagline}</p>
         </div>
         <div>
-          <h4>Quick Links</h4>
+          <p className="ftr__h">Quick Links</p>
           <Link href="/">Home</Link>
           <Link href="/services">Services</Link>
           <Link href="/about-us">About Us</Link>
           <Link href="/contact-us">Contact Us</Link>
           <Link href="/faqs">FAQs</Link>
+          <Link href="/car-shifting-guide">Car Shifting Guide</Link>
+          <Link href="/car-transport-cost-calculator">Cost Calculator</Link>
         </div>
         <div>
-          <h4>Our Services</h4>
+          <p className="ftr__h">Our Services</p>
           <Link href="/car-transport">Car Transport</Link>
           <Link href="/services">Enclosed Carrier</Link>
           <Link href="/our-process">Doorstep Pickup</Link>
           <Link href="/pricing">Pricing Guide</Link>
+          <Link href="/car-transport-routes">All Routes</Link>
         </div>
         <div className="ftr__contact">
-          <h4>Get in Touch</h4>
+          <p className="ftr__h">Get in Touch</p>
           <Link href="/contact-us"><Icon name="form" size={18} /> Request a free quote</Link>
           <Link href="/cities"><Icon name="pin" size={18} /> Pan India Service</Link>
         </div>
         {socials.length > 0 && (
           <div>
-            <h4>Follow Us</h4>
+            <p className="ftr__h">Follow Us</p>
             <div className="ftr__social">
               {socials.map(([k, label]) => (
                 <a key={k} href={SITE.social[k]} target="_blank" rel="noopener noreferrer" aria-label={label}><Icon name={k} size={26} /></a>

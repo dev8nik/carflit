@@ -2,14 +2,18 @@ import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
 import * as I from "@/lib/infographics";
+import { pageMeta } from "@/lib/seo";
+import { POPULAR, inr } from "@/lib/routes";
+import Calculator from "@/components/Calculator";
+import { PRICING_BLOCKS } from "@/lib/guide";
 
-export const metadata = {
-  title: "Car Transport Charges: Pricing Guide",
-  description: "Indicative car transport prices across India by distance, what changes the price, and what’s included in a CarFlit quote.",
-};
+export const metadata = pageMeta({
+  title: "Car Transport Charges in India: Price Guide",
+  description: "Indicative car transport charges in India by distance and car type, what changes the price, and what’s included in a CarFlit quote. Try the cost calculator.",
+  path: "/pricing",
+});
 
 export default function Pricing() {
-  const routes = CITIES.slice(0, 8).map((c) => [c.short, c.routes[2][0], c.routes[2][1], c.routes[2][2]]);
   return (
     <>
       {/* 1 */}
@@ -24,6 +28,12 @@ export default function Pricing() {
       />
       {/* 2 */}
       <S.PriceTable kicker="Price guide" title="Indicative" hl="price ranges" />
+      <section className="sec sec--tint">
+        <div className="wrap">
+          <div className="shead shead--c"><span className="kicker">Free tool</span><h2><span className="shead__t">Calculate your <span className="hl">car transport cost</span></span></h2></div>
+          <Calculator />
+        </div>
+      </section>
       {/* 3 */}
       <S.FactorMeter tint lead="Six things decide your quote. Here’s how much each one moves it." items={I.PRICE_FACTORS} />
       <S.Tiles
@@ -90,7 +100,8 @@ export default function Pricing() {
       <S.StatCards kicker="Price promise" title="No surprises on" hl="delivery day" items={I.KEY_FACTS} />
       <S.PromiseBand items={C.PROMISES} />
       {/* 10 */}
-      <S.RouteBoard title="Check a" hl="route price" routes={routes} />
+      <S.LinkGrid kicker="Popular routes" title="Charges on" hl="popular routes" items={POPULAR.map((r) => ({ href: `/car-transport/${r.slug}`, title: `${r.from.short} to ${r.to.short}`, meta: `~${r.km.toLocaleString("en-IN")} km · ${r.days.text} days`, sub: `from ${inr(r.price.lo)}` }))} cols={4} />
+      <p className="ig-note" style={{ marginTop: -40, marginBottom: 40 }}><a href="/car-transport-routes" className="hl">See all 210 car transport routes →</a></p>
       {/* 11 */}
       <S.Checklist
         kicker="Included"
@@ -105,6 +116,7 @@ export default function Pricing() {
       <S.Glossary tint kicker="Pricing terms" title="What’s in" hl="a quote" items={I.PRICE_GLOSSARY} />
       <S.CityGrid />
       {/* 14 */}
+      <S.Prose kicker="Pricing explained" title="Understanding car transport" hl="charges" blocks={PRICING_BLOCKS} />
       <S.FAQ
         title="Pricing"
         hl="questions"

@@ -2,11 +2,13 @@ import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
 import * as I from "@/lib/infographics";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Cities We Serve: Car Transport Across India",
-  description: "Doorstep car pickup in 15 Indian cities, from Delhi and Mumbai to Kochi and Guwahati, plus the routes between them.",
-};
+export const metadata = pageMeta({
+  title: "Car Transport in 15 Indian Cities | Doorstep Pickup",
+  description: "Doorstep car pickup and delivery in 15 Indian cities, from Delhi, Mumbai, Pune and Bengaluru to Kochi and Guwahati, plus every route between them.",
+  path: "/cities",
+});
 
 export default function Cities() {
   const routes = CITIES.filter((_, i) => i % 2 === 0).map((c) => [c.short, c.routes[1][0], c.routes[1][1], c.routes[1][2]]);

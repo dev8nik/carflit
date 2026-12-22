@@ -65,3 +65,28 @@ If SMTP isn't set up, leads are printed to the server log instead, so nothing is
 Logo files (SVG + HD PNG) are in `public/brand/`: primary lockup, white version for dark backgrounds,
 app icon (navy and orange), stacked one-colour and wordmark only. Favicons are `app/favicon.ico`, `app/icon.svg`
 and `app/apple-icon.png`. Colours: Route Navy #0B1F3A, Flit Orange #F2611D, Highway Mist #EEF1F6. Font: Space Grotesk.
+
+## SEO structure (silo)
+```
+Home
+├── /car-transport                 pillar: car transport service
+│   └── /car-transport/{from}-to-{to}    210 route pages (e.g. /car-transport/pune-to-bengaluru)
+├── /car-transport-routes          hub listing every route, grouped by city
+├── /cities                        hub
+│   └── /cities/{city}             15 city pages → link to all 14 routes from and to that city
+├── /services · /pricing · /our-process · /about-us · /contact-us · /faqs
+├── /car-transport-cost-calculator cost + distance calculator (drive vs transport)
+└── /car-shifting-guide            before / during / after checklist, documents, RTO, BH series
+```
+- Route data: `lib/routes.js` (distances, transit days, price estimates). Route copy: `lib/route-content.js`.
+- Calculator prices come from `CALC` in `lib/site.js`. **They're placeholders: put in your real rate card.**
+- Guide & long-form copy: `lib/guide.js`. FAQs: `lib/content.js`, `lib/guide.js`, page files.
+- Every page has a unique title, description, canonical URL, Open Graph image (`public/brand/carflit-og.png`),
+  breadcrumb + Organization + WebSite schema; FAQ, Service, HowTo schema where relevant.
+- `sitemap.xml` (all 237 URLs) and `robots.txt` are generated automatically.
+
+### After deploying
+1. Add your domain in **Google Search Console**, verify with `GOOGLE_SITE_VERIFICATION`, submit `/sitemap.xml`.
+2. Add `NEXT_PUBLIC_GA_ID` for Google Analytics. Quote submissions send a `generate_lead` event; mark it as a key event.
+3. In your host, redirect the non-www domain to `https://www.` (or the other way round) and HTTP → HTTPS.
+4. Test a few pages in Google's Rich Results Test and PageSpeed Insights.

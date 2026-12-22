@@ -6,6 +6,8 @@ import VideoButton from "../VideoButton";
 import { QuoteButton } from "../QuoteModal";
 import { CarrierTruck, SERVICE_ART } from "../Art";
 import { CITIES } from "@/lib/cities";
+import { breadcrumbLd } from "@/lib/seo";
+import { JsonLd } from "./seo";
 import { PRICE_BANDS } from "@/lib/site";
 
 // Section heading. Centred with green rules on both sides (like the home page), or left-aligned in split layouts.
@@ -20,7 +22,7 @@ const Head = ({ kicker, title, hl, lead, center = true, light = false }) => (
 );
 
 /* 1 ─ Home hero with the car-carrier illustration */
-export function Hero({ line1 = "Doorstep Car", line2 = "Shifting Services", line3 = "Across India", tags = ["Safe", "Reliable", "Affordable"] }) {
+export function Hero({ line1 = "Car Transport &", line2 = "Car Shifting Services", line3 = "Across India", tags = ["Safe", "Reliable", "Affordable"] }) {
   return (
     <section className="hero">
       <div className="hero__sky" aria-hidden="true">
@@ -42,7 +44,7 @@ export function Hero({ line1 = "Doorstep Car", line2 = "Shifting Services", line
           </div>
         </div>
         <div className="hero__art">
-          <img className="hero__photo" src="/images/hero-truck.jpg" alt="CarFlit car carrier truck loaded with cars on the highway" width="1092" height="616" fetchPriority="high" />
+          <img className="hero__photo" src="/images/car-carrier-truck-carflit.webp" alt="CarFlit car carrier truck loaded with cars on the highway" width="1092" height="616" fetchPriority="high" />
           <CarrierTruck className="truck" />
         </div>
       </div>
@@ -54,6 +56,7 @@ export function Hero({ line1 = "Doorstep Car", line2 = "Shifting Services", line
 export function PageHero({ crumbs = [], kicker, title, hl, lead, bullets = [], form = {}, note }) {
   return (
     <section className="phero">
+      <JsonLd data={breadcrumbLd(crumbs)} />
       <div className="phero__bg" aria-hidden="true"><div className="skyline" /></div>
       <div className="wrap phero__in">
         <div className="phero__copy">
@@ -515,7 +518,7 @@ export function HomeServices({ title = "Our", hl = "Services", lead = "Complete 
             return (
               <Link key={it.title} href={it.href} className="svc__card">
                 <div className={`svc__art ${it.photo ? "svc__art--photo" : ""}`}>
-                  {it.img ? <img src={it.img} alt={it.title} loading="lazy" /> : Art && <Art />}
+                  {it.img ? <img src={it.img} alt={it.alt || it.title} width={it.w} height={it.h} loading="lazy" decoding="async" /> : Art && <Art />}
                 </div>
                 <h3>{it.title}</h3>
                 <p>{it.text}</p>
@@ -608,7 +611,7 @@ export function CtaBand({ title = "Ready to Shift Your Car?", sub = "Get a Free 
   return (
     <section className="ctaband">
       <div className="wrap ctaband__in">
-        <img className="ctaband__art" src="/images/cta-car.jpg" alt="" width="450" height="220" />
+        <img className="ctaband__art" src="/images/car-shifting-sedan.webp" alt="White sedan ready for car shifting with CarFlit" width="450" height="220" loading="lazy" decoding="async" />
         <div className="ctaband__copy">
           <h2>{title}</h2>
           <p>{sub}</p>
@@ -619,3 +622,4 @@ export function CtaBand({ title = "Ready to Shift Your Car?", sub = "Get a Free 
   );
 }
 export * from "./infographics";
+export * from "./seo";

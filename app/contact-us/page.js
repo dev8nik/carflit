@@ -2,11 +2,13 @@ import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
 import * as I from "@/lib/infographics";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Contact Us: Request a Free Car Transport Quote",
-  description: "Send us your vehicle and route details and we’ll call back with a fixed, all-in price for your car transport.",
-};
+export const metadata = pageMeta({
+  title: "Contact CarFlit: Get a Free Car Transport Quote",
+  description: "Tell us your car and route and we’ll call back with a fixed, all-inclusive car transport price. No obligation.",
+  path: "/contact-us",
+});
 
 export default function Contact() {
   const routes = CITIES.slice(8, 15).map((c) => [c.short, c.routes[0][0], c.routes[0][1], c.routes[0][2]]);

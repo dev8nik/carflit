@@ -52,6 +52,7 @@ export default function QuoteForm({
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Something went wrong");
       setRef(json.ref);
+      try { window.gtag?.("event", "generate_lead", { form_location: source, vehicle: data.vehicle, route: `${data.from} → ${data.to}` }); } catch {}
       setState("done");
     } catch (e2) {
       setErr(e2 instanceof TypeError ? "Couldn’t connect. Please check your internet and try again." : e2.message);
@@ -63,7 +64,7 @@ export default function QuoteForm({
     return (
       <div className={`qf qf--${variant} qf--done`}>
         <Icon name="checkfill" size={56} className="qf-done-ico" />
-        <h3>Thanks, we’ve got your request.</h3>
+        <h2 className="qf-h">Thanks, we’ve got your request.</h2>
         <p>
           Your reference number is <b>{ref}</b>. Someone from our team will call you on the number you gave us with a fixed
           price, a pickup slot and an expected delivery date.
@@ -79,7 +80,7 @@ export default function QuoteForm({
         <div className="qf-head">
           <div className="qf-title">
             <span className="qf-title__ico"><Icon name="car" size={26} /></span>
-            <h3>{title}</h3>
+            <h2 className="qf-h">{title}</h2>
           </div>
           {sub && <p className="qf-sub">{sub}</p>}
         </div>

@@ -1,11 +1,13 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import * as I from "@/lib/infographics";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Our Process: How We Move Your Car",
-  description: "From quote to handover, here is exactly what happens to your vehicle, who touches it, and what you get in writing.",
-};
+export const metadata = pageMeta({
+  title: "Car Transport Process: How We Shift Your Car",
+  description: "From quote to handover: inspection, loading, transit and delivery. Exactly what happens to your car, who handles it and what you get in writing.",
+  path: "/our-process",
+});
 
 export default function Process() {
   return (

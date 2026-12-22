@@ -2,14 +2,17 @@ import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import { CITIES } from "@/lib/cities";
 import * as I from "@/lib/infographics";
+import { pageMeta } from "@/lib/seo";
+import { POPULAR, inr } from "@/lib/routes";
+import { SERVICES_BLOCKS } from "@/lib/guide";
 
-export const metadata = {
-  title: "Services: Car Transport, Enclosed Carriers & Doorstep Pickup",
-  description: "Open, enclosed and single-vehicle carriers for cars across India. Doorstep pickup, transit insurance and a fixed price.",
-};
+export const metadata = pageMeta({
+  title: "Car Transport Services: Open, Enclosed & Multi-Car",
+  description: "All CarFlit car transport services: open and enclosed carriers, luxury and EV transport, multi-car moves, corporate relocation and doorstep pickup across India.",
+  path: "/services",
+});
 
 export default function Services() {
-  const routes = CITIES.slice(4, 11).map((c) => [c.short, c.routes[1][0], c.routes[1][1], c.routes[1][2]]);
   return (
     <>
       {/* 1 */}
@@ -58,12 +61,14 @@ export default function Services() {
       <S.PromiseBand items={C.PROMISES} />
       {/* 11 */}
       <S.IndiaRoutes tint title="Where our services" hl="run" hubs={I.NATIONAL_HUBS} />
-      <S.RouteBoard routes={routes} />
+      <S.LinkGrid kicker="Popular routes" title="Where our services" hl="run most" items={POPULAR.map((r) => ({ href: `/car-transport/${r.slug}`, title: `${r.from.short} to ${r.to.short}`, meta: `~${r.km.toLocaleString("en-IN")} km · ${r.days.text} days`, sub: `from ${inr(r.price.lo)}` }))} cols={4} />
+      <p className="ig-note" style={{ marginTop: -40, marginBottom: 40 }}><a href="/car-transport-routes" className="hl">See all 210 car transport routes →</a></p>
       {/* 12 */}
       <S.Seasons items={C.SEASONS} />
       {/* 13 */}
       <S.CityGrid />
       {/* 14 */}
+      <S.Prose kicker="Service guide" title="Every CarFlit car transport" hl="service, explained" blocks={SERVICES_BLOCKS} tint />
       <S.FAQ
         items={[
           ["Which carrier should I pick?", "For most cars, an open carrier works well. Pick enclosed for luxury, low-slung or freshly painted cars, and single-vehicle when your date can’t move."],

@@ -1,11 +1,13 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import * as I from "@/lib/infographics";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "About Us: The People Who Move Your Car",
-  description: "CarFlit only moves cars. Here’s how we work, what we refuse to cut corners on, and who you’ll deal with.",
-};
+export const metadata = pageMeta({
+  title: "About CarFlit: Car-Only Transport Company in India",
+  description: "CarFlit only moves cars. How we work, the standards we never cut corners on, and who handles your car from pickup to delivery.",
+  path: "/about-us",
+});
 
 export default function About() {
   return (

@@ -1,12 +1,21 @@
 import * as S from "@/components/sections";
 import * as C from "@/lib/content";
 import * as I from "@/lib/infographics";
-import { CITIES } from "@/lib/cities";
+import { pageMeta, faqLd } from "@/lib/seo";
+import { POPULAR, inr } from "@/lib/routes";
+import { PHASES } from "@/lib/guide";
+import Calculator from "@/components/Calculator";
+
+export const metadata = pageMeta({
+  title: { absolute: "CarFlit | Car Transport & Car Shifting Services Across India" },
+  description: "Door-to-door car transport across India: insured car carriers, photo inspection at both ends and a fixed all-in price. 15 cities, 210 routes. Free quote.",
+  path: "/",
+});
 
 export default function Home() {
-  const routes = CITIES.slice(0, 7).map((c) => [c.short, c.routes[0][0], c.routes[0][1], c.routes[0][2]]);
   return (
     <>
+      <S.JsonLd data={faqLd(C.BASE_FAQ)} />
       <S.Hero />
       <S.HomeServices items={C.HOME_SERVICES} />
       <S.WhyBox points={C.HOME_WHY} />
@@ -21,8 +30,23 @@ export default function Home() {
       <S.FactorMeter lead="Six things decide your quote. Here’s how much each one matters." items={I.PRICE_FACTORS} />
       <S.BarChart tint kicker="Transit time" title="How long it" hl="takes" lead="Typical door-to-door time by distance." items={I.TRANSIT_BARS} note="Indicative. Your quote gives your exact delivery window." />
       <S.IndiaRoutes title="Car transport across" hl="India" lead="Doorstep pickup in 15 cities and regular routes between them." hubs={I.NATIONAL_HUBS} />
-      <S.RouteBoard routes={routes} lead="Some of the routes we run most often. Tap any of them for a price." />
+      <S.LinkGrid
+        kicker="Popular routes"
+        title="Most booked car transport"
+        hl="routes"
+        lead="Distance, transit time and charges for each route, plus a moving guide."
+        items={POPULAR.map((r) => ({ href: `/car-transport/${r.slug}`, title: `${r.from.short} to ${r.to.short}`, meta: `~${r.km.toLocaleString("en-IN")} km · ${r.days.text} days`, sub: `from ${inr(r.price.lo)}` }))}
+        cols={4}
+      />
+      <section className="sec sec--tint">
+        <div className="wrap">
+          <div className="shead shead--c"><span className="kicker">Free tool</span><h2><span className="shead__t">Car transport cost <span className="hl">calculator</span></span></h2><p className="lead">Distance, transit time and an instant estimate for any of our routes.</p></div>
+          <Calculator compact />
+          <p className="ig-note"><a href="/car-transport-cost-calculator" className="hl">Open the full calculator with the drive-vs-transport comparison →</a></p>
+        </div>
+      </section>
       <S.UseCases tint items={I.USE_CASES} />
+      <S.PhaseChecklist title="Car shifting checklist:" hl="before, during & after" cols={PHASES} link={["/car-shifting-guide", "Read the complete car shifting guide"]} />
       <S.DoDont lead="Small things that make pickup day quick and protect you if there’s ever a claim." dos={I.DOS} donts={I.DONTS} />
       <S.CityGrid />
       <S.Reviews items={C.REVIEWS} />
